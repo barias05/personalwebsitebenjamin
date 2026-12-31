@@ -4,109 +4,67 @@
 /* Colors: change these to restyle the whole site */
 :root{
   color-scheme:light dark;
-  --page:light-dark(#ffffff,#0d2436);
-  --ink:light-dark(#12324a,#eef3f5);
-  --soft:light-dark(#4d6678,#a9bfcd);
-  --line:light-dark(#c9d5dd,#2c4a60);
-  --red:light-dark(#c4203b,#ff8090);
-  --sky:light-dark(#f7c3b2,#1b3557);
-  --sky2:light-dark(#fbdccd,#2a4a70);
-  --far:light-dark(#b98fa3,#28476a);
-  --mtn:light-dark(#3f6c8f,#33597d);
-  --mtn2:light-dark(#2c5475,#274868);
-  --snow:light-dark(#ffffff,#dfe9f2);
-  --snow2:light-dark(#dbe6ee,#a9bdd0);
-  --shore:light-dark(#1b4a45,#10293a);
+  --page:#fff;
+  --ink:#1a1f23;
+  --soft:#5f6b74;
+  --line:#dde2e6;
+  /* The volcano picture */
+  --sky:#f7c3b2;
+  --sky2:#fbdccd;
+  --far:#b98fa3;
+  --mtn:#3f6c8f;
+  --mtn2:#2c5475;
+  --snow:#fff;
+  --snow2:#dbe6ee;
+  --shore:#1b4a45;
   --lake:#174466;
   --lake2:#2b6088;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){
+  :root{
+    --page:#14181b;
+    --ink:#e8ebed;
+    --soft:#9ba6ae;
+    --line:#2c3338;
+    --sky:#1b3557;
+    --sky2:#2a4a70;
+    --far:#28476a;
+    --mtn:#33597d;
+    --mtn2:#274868;
+    --snow:#dfe9f2;
+    --snow2:#a9bdd0;
+    --shore:#10293a;
+  }
+}
 
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sanchez,Rockwell,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.5rem,7vw,4.25rem);letter-spacing:-.02em}
-h2{font-size:clamp(1.6rem,3.4vw,2.1rem)}
-h3{font-size:1.35rem}
-p{margin:0 0 1.15em;text-wrap:pretty}
-a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
-a:hover{color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:2px}
-.wrap{width:min(100% - 40px,1080px);margin-inline:auto}
+*{box-sizing:border-box}
+body{max-width:640px;margin:0 auto;padding:24px 20px 56px;background:var(--page);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3,.name,cite,.rows b{font:400 1.0625rem/1.4 Sanchez,Rockwell,Georgia,serif;margin:0}
+p{margin:0 0 1em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--soft)}
+:focus-visible{outline:2px solid;outline-offset:3px}
 
-/* Header */
-header{padding:14px 0}
-header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
-header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-header .name{font-family:Sanchez,Rockwell,Georgia,serif;font-size:1.15rem}
-nav{display:flex;gap:22px}
-nav [aria-current]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;margin-bottom:40px}
+header a,footer a{display:inline-flex;align-items:center;min-height:44px}
+header a{text-decoration:none}
+nav{display:flex;gap:20px;color:var(--soft)}
+nav [aria-current]{color:var(--ink)}
 
-/* Home picture */
-.scene{position:relative;height:max(clamp(520px,82vh,720px),31.25vw + 90px);background:var(--sky);overflow:hidden}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.scene header{position:relative}
-.scene .title{position:relative;padding-top:clamp(14px,4vh,44px)}
-.scene .title p{margin:14px 0 0;max-width:21em;font-size:1.15rem;line-height:1.45}
-.boat{animation:row 50s ease-out both}
-@keyframes row{from{transform:translateX(var(--row-from,-190px))}to{transform:none}}
+.lake{display:block;width:100%;height:auto;margin-bottom:24px;background:var(--sky)}
+h1{margin-bottom:12px}
+h2{margin-top:48px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.list p{margin:0}
+.role,.rows span{color:var(--soft)}
+.rows{margin-top:24px}
+h2+.rows{margin-top:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:10px 0}
 
-/* Work */
-main{padding-block:clamp(52px,9vw,96px)}
-.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px 48px}
-.group+.group{margin-top:clamp(52px,8vw,88px)}
-.group ul{list-style:none;margin:0;padding:0}
-.group li{padding:22px 0;border-top:1px solid var(--line)}
-.group li:first-child{padding-top:0;border:0}
-.role{color:var(--soft);margin:4px 0 8px}
-.group li p:last-child{margin:0;max-width:62ch}
-
-/* About */
-.about{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px 72px;margin-top:clamp(28px,5vw,52px)}
-.about .lead{font-family:Sanchez,Rockwell,Georgia,serif;font-size:1.5rem;line-height:1.35}
-.about .text{max-width:62ch}
-.photo{margin:0 0 36px}
+.photo{margin:0 0 24px}
 .photo img{display:block;width:100%;height:auto}
-.places{align-self:start;background:var(--lake);color:#fff;padding:28px}
-.places h2{font-size:1.35rem;margin-bottom:18px}
-.places ol{list-style:none;margin:0;padding:0}
-.places li{position:relative;padding:0 0 22px 28px}
-.places li:last-child{padding-bottom:0}
-.places li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#fff}
-.places li:last-child::before{background:#ff6b7e}
-.places li:not(:last-child)::after{content:"";position:absolute;left:5px;top:19px;bottom:-7px;width:2px;background:#6f9ab8}
-.places b{display:block;font-weight:650}
-.places span{color:#cfe0ec}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* Shelf */
-.intro{max-width:56ch;margin-top:20px;font-size:1.1rem}
-.pile{list-style:none;margin:clamp(32px,6vw,60px) 0 0;padding:0;border-bottom:10px solid light-dark(#1b4a45,#6f9ab8)}
-.pile li{width:var(--w);margin-left:var(--x);min-height:var(--h);background:var(--c);color:var(--t,#fff);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding:10px 22px;border-radius:3px}
-.pile cite{font:1.25rem/1.2 Sanchez,Rockwell,Georgia,serif}
-
-/* Footer */
-footer{background:var(--lake);color:#fff;padding:clamp(40px,7vw,68px) 0 32px}
-footer h2{margin-bottom:14px}
-footer .links{display:flex;flex-wrap:wrap;gap:4px 28px}
-footer .links a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#ff6b7e}
-footer a:hover{color:#ffc2ca}
-footer small{display:block;margin-top:36px;font-size:.9rem;color:#cfe0ec}
-footer :focus-visible{outline-color:#fff}
-
-@media(max-width:720px){
-  /* Extra sky so the volcano stays below the intro, and the rower starts on screen */
-  .scene{--sky-gap:100px;--row-from:-80px}
-  .scene svg{top:var(--sky-gap);height:calc(100% - var(--sky-gap))}
-  .group,.about{grid-template-columns:minmax(0,1fr)}
-  .pile li{width:calc(100% - var(--x)/2);margin-left:calc(var(--x)/2);padding-inline:16px}
-}
-@media(max-width:374px){
-  header .wrap{column-gap:10px}
-  nav{gap:14px}
-  .scene h1{font-size:2.2rem}
-}
-@media(max-width:339px){
-  .scene{--sky-gap:160px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+footer{margin-top:40px}

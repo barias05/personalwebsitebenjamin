@@ -3,11 +3,11 @@
 My personal website. Plain HTML and CSS with no build step. Don't redesign it or rebuild it in a framework.
 
 - `index.html`: work and what I do outside of work
-- `shelf.html`: books I've read, drawn as a stack
+- `shelf.html`: books I've read, as a plain list
 - `about.html`: my bio and the places I've lived
 - `style.css`: all the styling, with colors at the top
 
-The structure is loosely based on liammcgregor.com, but the look is mine: Osorno volcano over Lake Llanquihue with a rower on the water. Keep that, and don't copy his design or text.
+Keep it plain: one narrow column, small type, thin lines, one short sentence per thing. No big headings, color blocks, cards or animation. It's about as simple as liammcgregor.com, but don't copy his design or text. The one picture is mine: Osorno volcano over Lake Llanquihue with a rower on the water.
 
 ## Rules
 
